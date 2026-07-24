@@ -118,7 +118,7 @@ impl Res {
             DefKind::Fn | DefKind::AssocFn => return Suggestion::Function,
             // FIXME: handle macros with multiple kinds, and attribute/derive macros that aren't
             // proc macros
-            DefKind::Macro(MacroKinds::ATTR) => "attribute",
+            DefKind::Macro(MacroKinds::ATTR) => "macro",
             DefKind::Macro(MacroKinds::DERIVE) => "derive",
             DefKind::Macro(_) => return Suggestion::Macro,
             DefKind::Struct => "struct",
