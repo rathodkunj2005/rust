@@ -1,0 +1,19 @@
+error: incompatible link kind for `crate::example`
+  --> $DIR/attribute-macro-disambiguator-suggestion.rs:14:17
+   |
+LL | /// [`example`](crate::example!)
+   |                 ^^^^^^^^^^^^^^^ this link resolved to an attribute macro, which is not a macro
+   |
+note: the lint level is defined here
+  --> $DIR/attribute-macro-disambiguator-suggestion.rs:4:9
+   |
+LL | #![deny(rustdoc::broken_intra_doc_links)]
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: to link to the attribute macro, prefix with `macro@`
+   |
+LL - /// [`example`](crate::example!)
+LL + /// [`example`](macro@crate::example)
+   |
+
+error: aborting due to 1 previous error
+
