@@ -1,0 +1,23 @@
+error[E0277]: the trait bound `String: From<&&str>` is not satisfied
+  --> $DIR/issue-85681.rs:13:28
+   |
+LL |         consume(42, a, 43, b);
+   |         -------            ^ the trait `From<&&str>` is not implemented for `String`
+   |         |
+   |         required by a bound introduced by this call
+   |
+   = help: consider casting the `&&str` value to `&str`
+   = note: required for `&&str` to implement `Into<String>`
+note: required by a bound in `consume`
+  --> $DIR/issue-85681.rs:5:62
+   |
+LL | fn consume(_x: u32, _a: impl Into<String>, _y: u32, _b: impl Into<String>) {}
+   |                                                              ^^^^^^^^^^^^ required by this bound in `consume`
+help: consider dereferencing here
+   |
+LL |         consume(42, a, 43, *b);
+   |                            +
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0277`.
