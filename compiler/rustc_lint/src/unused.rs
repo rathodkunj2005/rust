@@ -381,7 +381,11 @@ trait UnusedDelimLint {
                 (cond, UnusedDelimsCtx::WhileCond, true, Some(left), Some(right), true)
             }
 
-            ForLoop(ast::ForLoop { ref iter, ref body, .. }) => {
+            // A block shortens the lifetime of temporaries in the iterator expression. Removing
+            // its braces can keep a temporary alive for the entire loop and change behavior.
+            ForLoop(ast::ForLoop { ref iter, ref body, .. })
+                if Self::LINT_EXPR_IN_PATTERN_MATCHING_CTX =>
+            {
                 (iter, UnusedDelimsCtx::ForIterExpr, true, None, Some(body.span.lo()), true)
             }
 

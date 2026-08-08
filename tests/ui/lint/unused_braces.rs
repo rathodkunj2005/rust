@@ -31,6 +31,10 @@ fn main() {
         //~^ WARN unnecessary braces
     }
 
+    // Do not emit a lint because the block drops the lock before entering the loop.
+    let data = std::sync::Mutex::new(vec![1]);
+    for _ in { data.lock().unwrap().clone() } {}
+
     let _: [u8; { 3 }];
     //~^ WARN unnecessary braces
 
